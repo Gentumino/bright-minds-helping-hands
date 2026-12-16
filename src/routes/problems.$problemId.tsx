@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -23,7 +23,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { replyInputSchema } from "@/lib/portal";
-import { problemQuery, sessionQuery } from "@/lib/portal.queries";
+import { useSession } from "@/hooks/use-session";
+import { problemQuery } from "@/lib/portal.queries";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -76,7 +77,7 @@ export const Route = createFileRoute("/problems/$problemId")({
 function ProblemPage() {
   const { problemId } = Route.useParams();
   const { data: problem } = useSuspenseQuery(problemQuery(problemId));
-  const { data: session } = useQuery(sessionQuery);
+  const { session } = useSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const userId = session?.id ?? null;

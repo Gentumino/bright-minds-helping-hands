@@ -1,16 +1,16 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Lock, LogOut, PenLine, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { sessionQuery } from "@/lib/portal.queries";
+import { useSession } from "@/hooks/use-session";
 
 export function BrandMark({ className }: { className?: string }) {
   return <img src="/favicon.svg" alt="" width={32} height={32} className={className} />;
 }
 
 export function SiteHeader() {
-  const { data: session, isPending } = useQuery(sessionQuery);
+  const { session, ready } = useSession();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -36,7 +36,7 @@ export function SiteHeader() {
               <span className="sm:hidden">Post</span>
             </Link>
           </Button>
-          {isPending ? null : session ? (
+          {!ready ? null : session ? (
             <>
               <Button asChild variant="ghost" size="sm">
                 <Link to="/offers" aria-label="Private offers">

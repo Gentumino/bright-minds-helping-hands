@@ -34,5 +34,5 @@ use the editor.
 - Public reads (problem list, problem page) go through server functions in `src/lib/portal.functions.ts` using the publishable-key client in `portal.server.ts`, so pages render on the server for sharing and search.
 - Writes and signed-in-only reads (offers, chat, own profile) use the browser Supabase client and rely on RLS; no server function duplicates those rules.
 - Subjects, levels and input schemas live in `src/lib/portal.ts`; query options in `src/lib/portal.queries.ts`. Routes import from there, not inline.
-- Signed-in state for UI comes from `sessionQuery` (key `["session"]`); the only `onAuthStateChange` listener is in `src/routes/__root.tsx`.
+- Signed-in state for UI comes from the `useSession` hook (query key `["session"]`), which waits for the first browser render to avoid hydration mismatches; the only `onAuthStateChange` listener is in `src/routes/__root.tsx`.
 - Each offer stores its own currency; the allowed list is `CURRENCIES` in `src/lib/portal.ts` and prices are shown only through `formatPrice`.
