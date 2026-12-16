@@ -1,0 +1,1 @@
+ALTER TABLE public.offers ADD COLUMN currency text NOT NULL DEFAULT 'USD' CHECK (currency ~ '^[A-Z]{3}$');

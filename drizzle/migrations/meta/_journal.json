@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797408571822,
+      "tag": "0000_create_help_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797408712897,
+      "tag": "0001_create_help_offers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797408815138,
+      "tag": "0002_add_offer_currency",
+      "breakpoints": true
+    }
+  ]
+}

@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Public reads (problem list, problem page) go through server functions in `src/lib/portal.functions.ts` using the publishable-key client in `portal.server.ts`, so pages render on the server for sharing and search.
+- Writes and signed-in-only reads (offers, chat, own profile) use the browser Supabase client and rely on RLS; no server function duplicates those rules.
+- Subjects, levels and input schemas live in `src/lib/portal.ts`; query options in `src/lib/portal.queries.ts`. Routes import from there, not inline.
+- Signed-in state for UI comes from `sessionQuery` (key `["session"]`); the only `onAuthStateChange` listener is in `src/routes/__root.tsx`.
+- Each offer stores its own currency; the allowed list is `CURRENCIES` in `src/lib/portal.ts` and prices are shown only through `formatPrice`.
