@@ -8,7 +8,7 @@ import { TimeAgo } from "@/components/time-ago";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SUBJECTS } from "@/lib/portal";
+import { SUBJECTS, SUBJECT_INFO } from "@/lib/portal";
 import { problemsQuery } from "@/lib/portal.queries";
 import { cn } from "@/lib/utils";
 
@@ -114,6 +114,32 @@ function Index() {
                 <w.icon className="size-5 text-primary" aria-hidden="true" />
                 <h2 className="mt-2 text-base font-bold">{w.title}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="subjects" className="border-b border-border bg-card/70">
+        <div className="mx-auto max-w-5xl px-4 py-10">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Subject guide</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Find help in every subject</h2>
+            <p className="mt-2 text-muted-foreground">
+              Browse a subject to see the latest student questions and find someone who can help.
+            </p>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {SUBJECTS.map((subject) => (
+              <li key={subject}>
+                <Link
+                  to="/"
+                  search={(prev) => ({ ...prev, subject, page: 1 })}
+                  className="group block h-full rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:shadow-sm"
+                >
+                  <h3 className="font-bold group-hover:text-primary">{subject}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{SUBJECT_INFO[subject].description}</p>
+                </Link>
               </li>
             ))}
           </ul>

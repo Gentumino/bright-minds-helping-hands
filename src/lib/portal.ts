@@ -14,6 +14,20 @@ export const SUBJECTS = [
   "Other",
 ] as const;
 
+export const SUBJECT_INFO: Record<(typeof SUBJECTS)[number], { description: string }> = {
+  Mathematics: { description: "Algebra, geometry, statistics, calculus, and problem solving." },
+  Physics: { description: "Motion, forces, energy, electricity, waves, and the physical world." },
+  Chemistry: { description: "Atoms, reactions, equations, materials, and laboratory concepts." },
+  Biology: { description: "Living things, cells, genetics, ecosystems, and human biology." },
+  English: { description: "Reading, writing, grammar, literature, and communication." },
+  History: { description: "People, cultures, events, societies, and historical analysis." },
+  Geography: { description: "Places, maps, climates, environments, and global connections." },
+  "Computer Science": { description: "Programming, algorithms, databases, systems, and computing." },
+  Economics: { description: "Markets, money, trade, resources, and economic decisions." },
+  Languages: { description: "Vocabulary, grammar, speaking, and second-language learning." },
+  Other: { description: "Explore a different topic or ask for help across several subjects." },
+};
+
 export const LEVELS = ["Primary school", "High school", "College / University", "Other"] as const;
 
 export const PAGE_SIZE = 20;
